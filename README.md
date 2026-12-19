@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/icon.png" alt="barber-shop's icon: a barber pole against a brick wall" width="128">
+  <img src="docs/icon.gif" alt="barber-shop's icon: a turning barber pole against a brick wall" width="128">
   <h1>barber-shop</h1>
   <p>Agent skills for Claude Code</p>
 </div>

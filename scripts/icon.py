@@ -11,17 +11,19 @@ Writes docs/icon.svg and docs/icon.png (512px) with rsvg-convert
 
     python3 scripts/icon.py            # the pole
     python3 scripts/icon.py cyclops    # the cyclops: docs/icon-cyclops.svg and .png
+    python3 scripts/icon.py gif        # the pole spinning: docs/icon.gif (needs ffmpeg)
 """
 
 import math
 import random
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE = sys.argv[1] if len(sys.argv) > 1 else "pole"
-SUFFIX = "" if STYLE == "pole" else f"-{STYLE}"
+SUFFIX = "" if STYLE in ("pole", "gif") else f"-{STYLE}"
 SVG_OUT = ROOT / "docs" / f"icon{SUFFIX}.svg"
 PNG_OUT = ROOT / "docs" / f"icon{SUFFIX}.png"
 
@@ -183,11 +185,21 @@ def stripe(y, h, color):
     )
 
 
-# The tube is white underneath, so only the red and blue stripes are drawn.
-stripes = "\n        ".join(
-    stripe(y, BAND, CAPE_BLUE if i % 2 else CAPE_RED)
-    for i, y in enumerate(range(TUBE_TOP - 260 + STRIPE_SHIFT, TUBE_BOTTOM + 60, BAND + GAP_BAND))
-)
+# One red and one blue stripe, with their white gaps: after this far the
+# pattern repeats, so the animation loops after moving the stripes this much.
+PERIOD = 2 * (BAND + GAP_BAND)
+
+
+def stripes(shift):
+    """The tube is white underneath, so only the red and blue stripes are drawn."""
+    start = TUBE_TOP - 260 + shift
+    # Keep the colours anchored to the pattern, not to the first stripe drawn.
+    k = math.floor((start - (TUBE_TOP - 260)) / PERIOD)
+    start -= k * PERIOD
+    return "\n        ".join(
+        stripe(start + i * (BAND + GAP_BAND), BAND, CAPE_BLUE if i % 2 else CAPE_RED)
+        for i in range(-2, int((TUBE_BOTTOM + 60 - start) / (BAND + GAP_BAND)) + 1)
+    )
 
 # A brick wall, abstractly: a plain wall colour with a few clusters of bricks
 # picked out in a darker tone, the way cartoons hint at a wall.
@@ -217,10 +229,10 @@ def wall():
     return "\n    ".join(out)
 
 
-pole = f"""
+def pole(shift=STRIPE_SHIFT):
+    return f"""
     <rect width="1024" height="1024" fill="url(#bg)"/>
-    {wall()}"""
-pole += f"""
+    {wall()}
     <!-- Blown up so the tube runs off the bottom -->
     <g transform="translate(512 {POLE_TOP}) scale({POLE_SCALE}) translate(-512 -160)">
     <!-- Finial -->
@@ -231,7 +243,7 @@ pole += f"""
     <!-- Glass tube -->
     <g clip-path="url(#tube)">
       <rect x="{TUBE_L}" y="{TUBE_TOP}" width="{TUBE_W}" height="{TUBE_BOTTOM - TUBE_TOP}" fill="{CAPE}"/>
-      {stripes}
+      {stripes(shift)}
     </g>
     <!-- Bottom cap: a collar, then a dome -->
     <rect x="342" y="{TUBE_BOTTOM - 4}" width="340" height="34" rx="10" fill="{CHROME_DARK}"/>
@@ -240,16 +252,14 @@ pole += f"""
     <circle cx="512" cy="{TUBE_BOTTOM + 128} " r="30" fill="{CHROME}"/>
     </g>"""
 
-if STYLE == "pole":
-    face = pole
-    BG_TOP, BG_BOTTOM = WALL_TOP, WALL_BOTTOM
 
 # macOS icon grid: an 824pt rounded square inside the 1024 canvas.
-svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+def icon_svg(face, bg_top, bg_bottom):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{BG_TOP}"/>
-      <stop offset="1" stop-color="{BG_BOTTOM}"/>
+      <stop offset="0" stop-color="{bg_top}"/>
+      <stop offset="1" stop-color="{bg_bottom}"/>
     </linearGradient>
     <clipPath id="squircle">
       <rect x="100" y="100" width="824" height="824" rx="185" ry="185"/>
@@ -274,7 +284,41 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width=
 </svg>
 """
 
+
+
+def render(svg, png, size=512):
+    subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size), "-o", str(png), str(svg)], check=True)
+
+
 SVG_OUT.parent.mkdir(parents=True, exist_ok=True)
-SVG_OUT.write_text(svg)
-subprocess.run(["rsvg-convert", "-w", "512", "-h", "512", "-o", str(PNG_OUT), str(SVG_OUT)], check=True)
-print(f"Wrote {SVG_OUT.relative_to(ROOT)} and {PNG_OUT.relative_to(ROOT)}")
+
+if STYLE == "gif":
+    # The stripes climb one full pattern, like a pole turning, then loop.
+    FRAMES, FPS = 90, 20
+    GIF_OUT = ROOT / "docs" / "icon.gif"
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in range(FRAMES):
+            frame_svg = Path(tmp) / f"{f:03d}.svg"
+            frame_svg.write_text(icon_svg(pole(STRIPE_SHIFT - PERIOD * f / FRAMES), WALL_TOP, WALL_BOTTOM))
+            render(frame_svg, Path(tmp) / f"{f:03d}.png")
+        # GIF transparency is all or nothing, so the soft drop shadow is left out
+        # and the corners outside the rounded square are fully transparent.
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS),
+                "-i", str(Path(tmp) / "%03d.png"),
+                "-filter_complex",
+                "[0:v]split[a][b];[a]palettegen=reserve_transparent=1:stats_mode=full[p];"
+                "[b][p]paletteuse=dither=none:alpha_threshold=128",
+                "-loop", "0", str(GIF_OUT),
+            ],
+            check=True,
+        )
+    print(f"Wrote {GIF_OUT.relative_to(ROOT)}")
+else:
+    if STYLE == "pole":
+        SVG_OUT.write_text(icon_svg(pole(), WALL_TOP, WALL_BOTTOM))
+    else:
+        SVG_OUT.write_text(icon_svg(face, BG_TOP, BG_BOTTOM))
+    render(SVG_OUT, PNG_OUT)
+    print(f"Wrote {SVG_OUT.relative_to(ROOT)} and {PNG_OUT.relative_to(ROOT)}")
