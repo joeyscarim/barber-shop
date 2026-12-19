@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b23a3a"/>
+      <stop offset="1" stop-color="#6b1c22"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="100" y="100" width="824" height="824" rx="185" ry="185"/>
+    </clipPath>
+    <clipPath id="cape">
+      <path d="M -20,1044 L -20,1000 C 120,920 340,880 512,880 C 684,880 904,920 1044,1000 L 1044,1044 Z"/>
+    </clipPath>
+    <clipPath id="tube">
+      <rect x="372" y="262" width="280" height="528"/>
+    </clipPath>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dy="10"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" filter="url(#shadow)"/>
+  <g clip-path="url(#squircle)">
+    <g transform="translate(100 100) scale(0.8046875)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <!-- Barber-pole stripes, faint -->
+    <g opacity="0.07" fill="#ffffff">
+      <rect x="-1024" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="-874" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="-724" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="-574" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="-424" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="-274" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="-124" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="26" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="176" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="326" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="476" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="626" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="776" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="926" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="1076" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/><rect x="1226" y="-200" width="70" height="1600" transform="rotate(-35 512 512)"/>
+    </g>
+    <!-- Head: a dome on top, flaring out toward the bottom -->
+    <path d="M -20,1044 C 80,820 118,660 126,540 C 136,330 300,250 512,250
+             C 724,250 888,330 898,540 C 906,660 944,820 1044,1044 Z" fill="#dfb08a"/>
+    <!-- Ears -->
+    <ellipse cx="118" cy="610" rx="44" ry="70" fill="#cd9670"/>
+    <ellipse cx="906" cy="610" rx="44" ry="70" fill="#cd9670"/>
+    <!-- Sideburns: freshly squared off -->
+    <path d="M 128,470 L 210,440 L 214,640 L 136,640 C 128,580 126,520 128,470 Z" fill="#3d2316"/>
+    <path d="M 896,470 L 814,440 L 810,640 L 888,640 C 896,580 898,520 896,470 Z" fill="#3d2316"/>
+    <!-- Pompadour: back layers lighter, like the brow and the stache -->
+    <path d="M 132,500 C 110,330 220,190 420,150 C 560,122 740,128 840,200
+             C 910,250 920,380 892,500 C 850,430 800,400 720,392
+             C 600,380 420,384 300,412 C 220,430 170,460 132,500 Z" fill="#977254"/>
+    <path d="M 132,474 C 116,320 226,186 420,146 C 560,118 730,118 836,186
+             C 900,230 912,350 888,470 C 846,404 796,376 716,368
+             C 600,356 420,362 300,388 C 220,406 170,436 132,474 Z" fill="#6b4a35" transform="translate(0 -26)"/>
+    <path d="M 132,440 C 124,300 236,190 420,152 C 560,124 760,104 880,168
+             C 936,198 958,250 940,300 C 900,250 840,240 780,262
+             C 700,292 560,316 420,330 C 300,342 200,380 132,440 Z" fill="#3d2316" transform="translate(0 -40)"/>
+    <line x1="892.3" y1="485.8" x2="872.5" y2="505.2" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="878.1" y1="465.6" x2="862.8" y2="475.8" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="862.0" y1="447.2" x2="837.4" y2="463.6" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="843.2" y1="430.2" x2="826.4" y2="449.3" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="822.1" y1="416.0" x2="815.1" y2="432.7" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="800.7" y1="405.2" x2="793.2" y2="422.3" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="775.6" y1="396.3" x2="772.2" y2="417.0" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="748.6" y1="390.0" x2="748.7" y2="413.6" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="720.6" y1="386.0" x2="717.8" y2="414.0" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="703.8" y1="384.5" x2="701.5" y2="410.1" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="686.3" y1="383.1" x2="684.5" y2="409.0" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="668.1" y1="382.0" x2="667.3" y2="403.3" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="650.8" y1="381.3" x2="643.6" y2="410.3" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="631.3" y1="380.5" x2="626.9" y2="406.6" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="610.5" y1="379.9" x2="611.7" y2="400.6" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="590.6" y1="379.7" x2="592.1" y2="398.5" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="571.7" y1="379.7" x2="569.4" y2="402.4" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="551.6" y1="379.9" x2="548.8" y2="402.4" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="531.4" y1="380.4" x2="527.0" y2="408.2" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="508.6" y1="381.2" x2="513.4" y2="401.1" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="490.2" y1="382.0" x2="487.6" y2="405.5" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="469.9" y1="383.2" x2="467.1" y2="405.8" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="447.5" y1="384.8" x2="453.8" y2="409.5" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="429.0" y1="386.3" x2="428.6" y2="407.5" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="407.5" y1="388.5" x2="413.4" y2="409.7" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="390.1" y1="390.5" x2="388.4" y2="417.6" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="368.9" y1="393.3" x2="375.0" y2="413.4" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="350.2" y1="396.2" x2="356.1" y2="413.9" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="333.8" y1="399.0" x2="335.0" y2="419.1" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="315.7" y1="402.4" x2="319.8" y2="425.4" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="297.9" y1="406.4" x2="307.3" y2="431.4" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="268.9" y1="413.8" x2="279.5" y2="437.3" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="242.6" y1="422.3" x2="253.5" y2="442.6" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="218.9" y1="431.7" x2="229.5" y2="450.1" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="199.0" y1="441.3" x2="207.0" y2="467.7" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="178.2" y1="453.0" x2="195.1" y2="476.1" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="160.6" y1="465.0" x2="176.1" y2="481.6" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="146.3" y1="476.4" x2="160.1" y2="498.1" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+      <line x1="131.3" y1="490.3" x2="154.8" y2="508.7" stroke="#977254" stroke-width="6" stroke-linecap="round"/>
+    <!-- Comb grooves, lighter, following the sweep -->
+    <g fill="none" stroke="#6b4a35" stroke-width="9" stroke-linecap="round">
+      <path d="M 190,340 C 280,250 420,190 600,170 C 720,158 820,160 880,190"/>
+      <path d="M 230,320 C 330,250 460,215 620,200 C 720,192 800,196 850,212"/>
+      <path d="M 300,290 C 400,236 520,214 650,212"/>
+    </g>
+    <!-- Comb, tucked in the pompadour -->
+    <g transform="translate(560 148) rotate(-14)">
+      <rect x="0" y="0" width="300" height="42" rx="14" fill="#2f5f9e"/>
+      <rect x="12" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="28" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="44" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="60" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="76" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="92" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="108" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="124" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="140" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="156" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="172" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="188" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="204" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="220" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="236" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="252" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/><rect x="268" y="34" width="8" height="52" rx="4" fill="#2f5f9e"/><rect x="284" y="34" width="8" height="40" rx="4" fill="#2f5f9e"/>
+      <rect x="10" y="9" width="280" height="6" rx="3" fill="#5b86c2"/>
+    </g>
+    <!-- Eye: the whole thing this time -->
+    <circle cx="512" cy="610" r="196" fill="#fff"/>
+    <circle cx="512" cy="626" r="120" fill="#d99a2b"/>
+    <circle cx="512" cy="640" r="66" fill="#111827"/>
+    <circle cx="540" cy="666" r="20" fill="#fff"/>
+    <!-- Freckles -->
+    <ellipse cx="236" cy="760" rx="15" ry="13" fill="#7a4a30"/>
+    <ellipse cx="800" cy="780" rx="13" ry="11" fill="#7a4a30"/>
+    <ellipse cx="830" cy="752" rx="9" ry="8" fill="#7a4a30"/>
+    <!-- Barber cape: striped, with snipped hair on it -->
+    <g clip-path="url(#cape)">
+      <rect x="-20" y="880" width="1064" height="200" fill="#f4efe6"/>
+      <g transform="rotate(-35 512 960)">
+        <rect x="-400" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="-280" y="600" width="40" height="800" fill="#c73e3e"/><rect x="-160" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="-40" y="600" width="40" height="800" fill="#c73e3e"/><rect x="80" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="200" y="600" width="40" height="800" fill="#c73e3e"/><rect x="320" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="440" y="600" width="40" height="800" fill="#c73e3e"/><rect x="560" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="680" y="600" width="40" height="800" fill="#c73e3e"/><rect x="800" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="920" y="600" width="40" height="800" fill="#c73e3e"/><rect x="1040" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="1160" y="600" width="40" height="800" fill="#c73e3e"/><rect x="1280" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="1400" y="600" width="40" height="800" fill="#c73e3e"/><rect x="1520" y="600" width="40" height="800" fill="#2f5f9e"/><rect x="1640" y="600" width="40" height="800" fill="#c73e3e"/>
+      </g>
+    </g>
+    <path d="M 60,936 C 220,884 380,872 512,872 C 644,872 804,884 964,936"
+          fill="none" stroke="#f4efe6" stroke-width="30" stroke-linecap="round"/>
+    <path d="M 297.1,955.6 Q 295.2,975.7 302.9,994.4" stroke="#3d2316" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M 390.1,995.6 Q 370.9,995.5 353.9,1004.4" stroke="#3d2316" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M 655.5,962.1 Q 650.0,981.9 654.5,1001.9" stroke="#3d2316" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M 719.0,993.5 Q 732.4,1008.0 751.0,1014.5" stroke="#3d2316" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M 448.7,989.9 Q 435.0,1007.8 431.3,1030.1" stroke="#3d2316" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M 573.7,1007.0 Q 588.8,1016.1 606.3,1017.0" stroke="#3d2316" stroke-width="8" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+</svg>
